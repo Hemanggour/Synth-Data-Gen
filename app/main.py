@@ -11,12 +11,14 @@ async def main():
         schema_model=ChatFormat,
         use_case="chatbot customer replies",
         domain="e-commerce",
-        total_size=200,
-        seed_count=20,
-        batch_size=50,
+        total_size=100,
+        seed_count=10,
+        batch_size=25
     )
 
-    print(json.dumps([d.model_dump() for d in dataset], indent=2))
+    result = json.dumps([d.model_dump() for d in dataset], indent=2)
+    with open("output.json", "w") as f:
+        f.write(result)
 
 
 if __name__ == "__main__":

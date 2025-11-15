@@ -4,12 +4,13 @@ from typing import Literal, List, Tuple
 
 class ChatMessage(BaseModel):
     role: Literal["system", "user", "assistant"]
-    content: str
+    message: str
 
 
 class ChatFormat(BaseModel):
-    messages: List[ChatMessage] = Field(..., min_items=2)
+    contents: List[List[ChatMessage]] = Field(description="List of conversations: [[role: str, message: str, ...], ...]")
 
 
 class MultiTurnDialogue(BaseModel):
-    conversation: List[Tuple[str, str]]
+    contents: List[List[Tuple[str, str]]] = Field(description="List of conversations: [[(role: str, message: str, ...), ...], ...]")
+

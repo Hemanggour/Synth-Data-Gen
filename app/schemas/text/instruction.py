@@ -1,8 +1,11 @@
-from typing import Optional
+from typing import List, Optional
 from pydantic import BaseModel
 
 
-class InstructionFormat(BaseModel):
+class InstructionStructure(BaseModel):
     instruction: str
     input: Optional[str] = None
     output: str
+
+class InstructionFormat(BaseModel):
+    contents: List[InstructionStructure]
